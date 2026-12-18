@@ -1,0 +1,174 @@
+{
+ "name": "Agente de clínica 24h - lembretes",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 18
+      }
+     ]
+    }
+   },
+   "id": "616873e9-2ef8-457c-a180-b9df1aadd492",
+   "name": "Todo dia às 18h",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "event",
+    "operation": "getAll",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "agenda@suaclinica.com.br"
+    },
+    "returnAll": true,
+    "timeMin": "={{ $now.plus({days:1}).startOf('day').toISO() }}",
+    "timeMax": "={{ $now.plus({days:1}).endOf('day').toISO() }}",
+    "options": {
+     "singleEvents": true,
+     "orderBy": "startTime"
+    }
+   },
+   "id": "4171ce64-371c-4a2a-8f88-ee7eca29cb63",
+   "name": "Consultas de amanhã",
+   "type": "n8n-nodes-base.googleCalendar",
+   "typeVersion": 1.3,
+   "position": [
+    240,
+    200
+   ],
+   "credentials": {
+    "googleCalendarOAuth2Api": {
+     "id": "",
+     "name": "Google Calendar"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const out = [];\nfor (const it of $input.all()) {\n  const e = it.json;\n  const desc = e.description || '';\n  const tel = (desc.match(/Tel:\\s*(\\d{10,15})/) || [])[1];\n  if (!tel) continue;\n  if ((e.summary || '').toLowerCase().includes('cancel')) continue;\n  const inicio = new Date(e.start?.dateTime || e.start);\n  const nome = (e.summary || '').replace(/^\\[[^\\]]+\\]\\s*/, '').split(' - ')[0].split(' ')[0];\n  const dia = inicio.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });\n  const hora = inicio.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });\n  out.push({ json: { tel, nome, dia, hora } });\n}\nreturn out;"
+   },
+   "id": "9351bf64-a69b-4884-bcae-a47ae74e8fd5",
+   "name": "Montar lembretes",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    480,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "sendTemplate",
+    "phoneNumberId": "COLE_O_ID_DO_NUMERO_DO_WHATSAPP",
+    "recipientPhoneNumber": "={{ $json.tel }}",
+    "template": "lembrete_consulta|pt_BR",
+    "components": {
+     "component": [
+      {
+       "type": "body",
+       "bodyParameters": {
+        "parameter": [
+         {
+          "type": "text",
+          "text": "={{ $json.nome }}"
+         },
+         {
+          "type": "text",
+          "text": "={{ $json.dia }}"
+         },
+         {
+          "type": "text",
+          "text": "={{ $json.hora }}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "id": "e7c92358-0465-44f9-bb76-39403dbe34f3",
+   "name": "Enviar lembrete (template)",
+   "type": "n8n-nodes-base.whatsApp",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    200
+   ],
+   "credentials": {
+    "whatsAppApi": {
+     "id": "",
+     "name": "WhatsApp Business Cloud"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Lembrete 1 dia antes\nUsa um modelo (template) aprovado na Meta: lembrete_consulta, categoria Utilidade, 3 variáveis: nome, dia, hora.\nTexto sugerido: Olá {{1}}! Lembrete da sua consulta em {{2}} às {{3}}. Responda aqui se precisar remarcar.",
+    "height": 180,
+    "width": 460
+   },
+   "id": "2341385b-9c32-4e9e-bb4b-e1c68a981fed",
+   "name": "Nota",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Todo dia às 18h": {
+   "main": [
+    [
+     {
+      "node": "Consultas de amanhã",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultas de amanhã": {
+   "main": [
+    [
+     {
+      "node": "Montar lembretes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Montar lembretes": {
+   "main": [
+    [
+     {
+      "node": "Enviar lembrete (template)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
