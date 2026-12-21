@@ -363,6 +363,13 @@ Seja direto e específico. Se faltar informação, diga o que falta em vez de in
       <p class="lk"><a href="https://go.creatoros.ca/graphify-pdf">Ver o tutorial (PDF)</a></p>
     </div>
   </details>
+  <details id="chefe">
+    <summary><span>Modo chefe do Claude: Opus coordena, Haiku executa<small>palavra: GUIA · 21/dez</small></span></summary>
+    <div class="body">
+      <p class="note">1. No Claude Code, digite /agents e crie dois agentes: "orquestrador" com o modelo Opus e "executor" com o modelo Haiku. 2. Deixe o Opus no esforço extra alto: /effort xhigh. 3. No CLAUDE.md, escreva a regra: "o orquestrador divide a tarefa, os executores fazem, o orquestrador verifica e manda corrigir até cumprir o objetivo". 4. Auto-compactação: antes de abrir o Claude, rode no terminal export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=40 (para tarefa grande, abra com 60). Esse ajuste só antecipa a compactação; em algumas versões ele só funciona pelo terminal. 5. Organize as pastas: meu-projeto/ com CLAUDE.md, .claude/agents/ (orquestrador.md e executor.md), .claude/skills/, settings.json e memoria/. 6. Quando o Claude errar, peça pra ele atualizar a skill com o que aprendeu. Importante: vários agentes gastam mais tokens no total do que um só (a Anthropic fala em cerca de 15 vezes um chat); o ganho é deixar o Opus só pensando. Vale pra tarefa grande.</p>
+      <p class="lk"><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Como a Anthropic montou o sistema de vários agentes</a></p>
+    </div>
+  </details>
   <details id="som">
     <summary><span>3 ferramentas grátis de efeito sonoro pro Claude<small>palavra: SOM · 21/dez</small></span></summary>
     <div class="body">
