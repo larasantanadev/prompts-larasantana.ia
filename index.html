@@ -363,6 +363,19 @@ Seja direto e específico. Se faltar informação, diga o que falta em vez de in
       <p class="lk"><a href="https://go.creatoros.ca/graphify-pdf">Ver o tutorial (PDF)</a></p>
     </div>
   </details>
+  <details id="plugins">
+    <summary><span>4 plugins pra instalar antes do vibe coding com Claude Code<small>palavra: PLUGINS · 25/dez</small></span></summary>
+    <div class="body">
+      <p class="note">1. Supabase (oficial): conecta o Claude Code no seu banco de dados. Roda SQL, cria migrações, gera os tipos TypeScript e roda os verificadores de segurança. Instalar no terminal: "claude plugin marketplace add anthropics/claude-plugins-official" e depois "claude plugin install supabase@claude-plugins-official". Dentro do Claude Code, rode /reload-plugins.</p>
+      <p class="note">2. Vercel (oficial): publica o seu app sem sair do terminal. Instalar no Claude Code: "/plugin install vercel" (ou no terminal: "npx plugins add vercel/vercel-plugin"). Usar: "/vercel-plugin:deploy" pra link de teste ou "/vercel-plugin:deploy prod" pra produção. Precisa de conta na Vercel.</p>
+      <p class="note">3. oh-my-claudecode (da comunidade, licença MIT): transforma o Claude Code num time de agentes. Instalar no Claude Code: "/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode" e depois "/plugin install oh-my-claudecode". Rode o setup que o README indica. Usar: "/oh-my-claudecode:team" + a tarefa. Atenção: por usar vários agentes, gasta bem mais tokens.</p>
+      <p class="note">4. Chrome DevTools MCP (oficial do Google): dá olhos pro Claude num Chrome de verdade, lê erros do console, analisa requisições, tira print e mede a performance. Instalar no Claude Code: "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp" e depois "/plugin install chrome-devtools-mcp@chrome-devtools-plugins". Ou só o MCP: "claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest".</p>
+      <p class="lk"><a href="https://supabase.com/docs/guides/getting-started/plugins">Plugin da Supabase</a></p>
+      <p class="lk"><a href="https://vercel.com/docs/agent-resources/vercel-plugin">Plugin da Vercel</a></p>
+      <p class="lk"><a href="https://github.com/Yeachan-Heo/oh-my-claudecode">oh-my-claudecode no GitHub</a></p>
+      <p class="lk"><a href="https://developer.chrome.com/blog/chrome-devtools-mcp">Chrome DevTools MCP (Google)</a></p>
+    </div>
+  </details>
   <details id="alexa">
     <summary><span>Echo Dot Assist: tire a Alexa e coloque o Claude<small>palavra: ALEXA · 24/dez</small></span></summary>
     <div class="body">
